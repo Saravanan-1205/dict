@@ -1,14 +1,17 @@
-JENKINFILE
-pipeline{
+pipeline {
     agent any
-    stages{
-        stage('Running recipe finder'){
-            steps{
+
+    stages {
+        stage('Compile') {
+            steps {
+                // on Windows agents use bat
                 bat 'javac dict.java'
             }
         }
-        stage('Building app'){
-            steps{
+
+        stage('Run') {
+            steps {
+                // run the class (use the correct class name)
                 bat 'java dict'
             }
         }
